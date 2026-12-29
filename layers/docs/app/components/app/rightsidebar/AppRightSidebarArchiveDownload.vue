@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { TactButton, TactPopover } from "tact-ui"
 import { useDocsArchive } from "@docs/composables/docs/useDocsArchive"
 import { GITHUB_REPO } from "@base/constants"
 import AppRightSidebarCard from "@docs/components/app/rightsidebar/AppRightSidebarCard.vue"
@@ -53,20 +54,27 @@ const downloadArchive = async () => {
           {{ $t("components.archiveDownloader.title") }}
         </div>
       </div>
-      <UPopover
-        mode="hover"
-        :content="{ align: 'end', side: 'bottom', sideOffset: 8 }"
+      <TactPopover
+        align="end"
+        :side-offset="8"
+        content-class="border-0 bg-transparent p-0 shadow-none"
       >
-        <UButton
-          color="neutral"
-          variant="ghost"
-          size="xs"
-          icon="i-lucide-lock"
-          :aria-label="$t('components.archiveDownloader.safety.aria')"
-          :title="$t('components.archiveDownloader.safety.aria')"
-        />
-
-        <template #content>
+        <template #trigger>
+          <TactButton
+            color="neutral"
+            variant="ghost"
+            size="xs"
+            :aria-label="$t('components.archiveDownloader.safety.aria')"
+            :title="$t('components.archiveDownloader.safety.aria')"
+            icon
+          >
+            <Icon
+              name="i-lucide-lock"
+              class="size-4 shrink-0"
+            />
+          </TactButton>
+        </template>
+        <template #default>
           <div
             class="w-64 rounded-lg border border-black/10 bg-white p-3 text-xs shadow-xl dark:border-white/10 dark:bg-[#0b1220]"
           >
@@ -80,34 +88,37 @@ const downloadArchive = async () => {
               :href="IMPLEMENTATION_URL"
             >
               {{ $t("components.archiveDownloader.safety.link") }}
-              <UIcon
+              <Icon
                 name="i-lucide-arrow-up-right"
                 class="size-3"
               />
             </a>
           </div>
         </template>
-      </UPopover>
+      </TactPopover>
     </div>
 
     <div class="text-muted mt-2 text-xs">
       {{ $t("components.archiveDownloader.filesCount") }}: {{ archiveEntries.length }}
     </div>
 
-    <UButton
-      block
-      class="mt-2"
+    <TactButton
+      class="mt-2 w-full"
       color="primary"
       variant="soft"
-      icon="i-lucide-download"
       :loading="isDownloading"
-      :label="
-        isDownloading
-          ? $t('global.status.preparing')
-          : $t('components.archiveDownloader.downloadZip')
-      "
       @click="downloadArchive"
-    />
+    >
+      <Icon
+        name="i-lucide-download"
+        class="size-4 shrink-0"
+      />
+      {{
+        isDownloading
+          ? $t("global.status.preparing")
+          : $t("components.archiveDownloader.downloadZip")
+      }}
+    </TactButton>
 
     <p
       v-if="error"

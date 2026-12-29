@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { TactCollapse, TactRange } from "tact-ui"
 const attraction = defineModel<number>("attraction", { default: 70 })
 const repulsion = defineModel<number>("repulsion", { default: 70 })
 const linkPull = defineModel<number>("linkPull", { default: 70 })
@@ -20,17 +21,15 @@ const displayItems = [
   { key: "linkThickness" as const, labelKey: "docs.graph.displayLinkThickness" }
 ]
 
-const forceModels = {
-  attraction,
-  repulsion,
-  linkPull,
-  nodeGap
-}
+const groups = [
+  { title: "docs.graph.forcesTitle", items: forceItems },
+  { title: "docs.graph.displayTitle", items: displayItems }
+]
 
-const displayModels = {
-  labelFade,
-  nodeSize,
-  linkThickness
+const models = { attraction, repulsion, linkPull, nodeGap, labelFade, nodeSize, linkThickness }
+
+const updateSetting = (key: keyof typeof models, value: number | [number, number]) => {
+  if (typeof value === "number") models[key].value = value
 }
 </script>
 
@@ -41,83 +40,35 @@ const displayModels = {
     <div
       class="pointer-events-auto w-auto overflow-x-hidden overflow-y-auto rounded-xl border border-black/15 bg-(--ui-bg)/92 shadow-lg backdrop-blur-md max-lg:max-h-full lg:absolute lg:inset-x-auto lg:top-5 lg:right-5 lg:bottom-auto lg:left-auto lg:max-h-[min(50dvh,calc(100%-2.5rem))] lg:w-[min(18rem,calc(100%-1.5rem))] lg:bg-(--ui-bg)/88 dark:border-white/12 dark:bg-(--ui-bg)/80"
     >
-      <UCollapsible
-        class="px-2 py-3"
-        :default-open="false"
+      <TactCollapse
+        v-for="group in groups"
+        :key="group.title"
+        :summary="$t(group.title)"
+        class="border-black/10 not-first:border-t dark:border-white/10"
       >
-        <template #default="{ open }">
+        <div class="space-y-4">
           <div
-            class="flex w-full cursor-pointer items-center justify-between gap-2 px-2 text-xs font-semibold tracking-wide text-gray-800 dark:text-gray-100"
+            v-for="item in group.items"
+            :key="item.key"
+            class="space-y-2"
           >
-            {{ $t("docs.graph.forcesTitle") }}
-            <UIcon
-              name="i-lucide-chevron-down"
-              class="size-4 shrink-0 text-gray-500 transition-transform dark:text-gray-400"
-              :class="[open && 'rotate-180']"
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-medium text-gray-600 dark:text-gray-400">
+                {{ $t(item.labelKey) }}
+              </span>
+              <span class="text-[10px] text-gray-400">{{ models[item.key].value }}%</span>
+            </div>
+            <TactRange
+              :model-value="models[item.key].value"
+              :label="$t(item.labelKey)"
+              mode="single"
+              :min="0"
+              :max="100"
+              @update:model-value="updateSetting(item.key, $event)"
             />
           </div>
-        </template>
-        <template #content>
-          <div class="mt-3 space-y-4 px-2 pb-2">
-            <div
-              v-for="item in forceItems"
-              :key="item.key"
-              class="space-y-2"
-            >
-              <div class="flex items-center justify-between">
-                <label class="text-[11px] font-medium text-gray-600 dark:text-gray-400">
-                  {{ $t(item.labelKey) }}
-                </label>
-                <span class="text-[10px] text-gray-400">{{ forceModels[item.key].value }}%</span>
-              </div>
-              <USlider
-                v-model="forceModels[item.key].value"
-                :min="0"
-                :max="100"
-              />
-            </div>
-          </div>
-        </template>
-      </UCollapsible>
-
-      <UCollapsible
-        class="border-t border-black/10 px-2 py-3 dark:border-white/10"
-        :default-open="false"
-      >
-        <template #default="{ open }">
-          <div
-            class="flex w-full cursor-pointer items-center justify-between gap-2 px-2 text-xs font-semibold tracking-wide text-gray-800 dark:text-gray-100"
-          >
-            {{ $t("docs.graph.displayTitle") }}
-            <UIcon
-              name="i-lucide-chevron-down"
-              class="size-4 shrink-0 text-gray-500 transition-transform dark:text-gray-400"
-              :class="[open && 'rotate-180']"
-            />
-          </div>
-        </template>
-        <template #content>
-          <div class="mt-3 space-y-4 px-2 pb-2">
-            <div
-              v-for="item in displayItems"
-              :key="item.key"
-              class="space-y-2"
-            >
-              <div class="flex items-center justify-between">
-                <label class="text-[11px] font-medium text-gray-600 dark:text-gray-400">
-                  {{ $t(item.labelKey) }}
-                </label>
-                <span class="text-[10px] text-gray-400">{{ displayModels[item.key].value }}%</span>
-              </div>
-              <USlider
-                v-model="displayModels[item.key].value"
-                :min="0"
-                :max="100"
-              />
-            </div>
-          </div>
-        </template>
-      </UCollapsible>
+        </div>
+      </TactCollapse>
     </div>
   </div>
 </template>

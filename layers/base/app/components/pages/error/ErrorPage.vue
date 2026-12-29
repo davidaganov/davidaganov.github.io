@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { TactButton, TactStatusPage } from "tact-ui"
 import { resolveLayoutNameForPath } from "@app/utils/layout"
 import { ROUTE_PATH } from "@base/types"
 
@@ -18,77 +19,73 @@ const props = defineProps<{
 const { t } = useI18n()
 const localePath = useLocalePath()
 
-const error = ref(props.error)
-
 const isNotFound = computed(() => props.error.statusCode === 404)
 
-const title = computed(() => {
-  return isNotFound.value ? t("pages.error.notFoundTitle") : t("pages.error.genericTitle")
-})
+const statusLabel = computed(
+  () => props.error.statusMessage || (isNotFound.value ? "Not Found" : "Error")
+)
 
-const description = computed(() => {
-  return isNotFound.value
-    ? t("pages.error.notFoundDescription")
-    : t("pages.error.genericDescription")
-})
+const title = computed(() =>
+  isNotFound.value ? t("pages.error.notFoundTitle") : t("pages.error.genericTitle")
+)
+
+const description = computed(() =>
+  isNotFound.value ? t("pages.error.notFoundDescription") : t("pages.error.genericDescription")
+)
 
 const homePath = computed(() => localePath(ROUTE_PATH.HOME))
 
-const useLeaveErrorPage = () => {
+const leaveErrorPage = async (path: string) => {
   const nuxtApp = useNuxtApp()
-
-  const leave = async (path: string) => {
-    setPageLayout(resolveLayoutNameForPath(path) as PageLayoutKey)
-    nuxtApp.payload.error = undefined
-    await clearError({ redirect: path })
-  }
-
-  return { leave }
+  setPageLayout(resolveLayoutNameForPath(path) as PageLayoutKey)
+  nuxtApp.payload.error = undefined
+  await clearError({ redirect: path })
 }
 
-const goHome = () => useLeaveErrorPage().leave(homePath.value)
-const goDocs = () => useLeaveErrorPage().leave(props.docsFallbackPath)
+const handleGoHome = () => {
+  void leaveErrorPage(homePath.value)
+}
+
+const handleGoDocs = () => {
+  void leaveErrorPage(props.docsFallbackPath)
+}
 </script>
 
 <template>
-  <div
-    class="flex h-full min-h-dvh flex-1 flex-col items-center justify-center px-4 py-16 text-center sm:py-24"
+  <TactStatusPage
+    :code="String(props.error.statusCode)"
+    :status-label="statusLabel"
+    :title="title"
+    :subtitle="description"
+    :path="props.error.url"
+    :tone="isNotFound ? 'primary' : 'danger'"
   >
-    <p
-      class="text-primary-600 dark:text-primary-400 text-7xl font-bold tracking-tighter tabular-nums sm:text-8xl"
-      aria-hidden="true"
-    >
-      {{ error.statusCode }}
-    </p>
-
-    <h1
-      class="mt-4 text-2xl font-semibold tracking-tight text-gray-950 sm:text-3xl dark:text-white"
-    >
-      {{ title }}
-    </h1>
-
-    <p class="mt-3 max-w-md text-base leading-relaxed text-gray-600 dark:text-gray-400">
-      {{ description }}
-    </p>
-
-    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-      <UButton
-        v-if="isDocsContext"
+    <template #actions>
+      <TactButton
+        v-if="props.isDocsContext"
         size="lg"
         color="primary"
         variant="solid"
-        icon="i-lucide-book-open"
-        :label="t('pages.error.backDocs')"
-        @click="goDocs"
-      />
-      <UButton
+        @click="handleGoDocs"
+      >
+        <Icon
+          name="i-lucide-book-open"
+          class="size-4"
+        />
+        {{ t("pages.error.backDocs") }}
+      </TactButton>
+      <TactButton
         size="lg"
-        icon="i-lucide-home"
-        :color="isDocsContext ? 'neutral' : 'primary'"
-        :variant="isDocsContext ? 'outline' : 'solid'"
-        :label="t('pages.error.backHome')"
-        @click="goHome"
-      />
-    </div>
-  </div>
+        :color="props.isDocsContext ? 'neutral' : 'primary'"
+        :variant="props.isDocsContext ? 'outline' : 'solid'"
+        @click="handleGoHome"
+      >
+        <Icon
+          name="i-lucide-home"
+          class="size-4"
+        />
+        {{ t("pages.error.backHome") }}
+      </TactButton>
+    </template>
+  </TactStatusPage>
 </template>

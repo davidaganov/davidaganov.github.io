@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { TactButton } from "tact-ui"
 import { formatDate } from "@base/utils/date"
 import { buildFiltersQuery } from "@docs/utils/indexFiltersQuery"
 import AppRightSidebarCard from "@docs/components/app/rightsidebar/AppRightSidebarCard.vue"
@@ -87,19 +88,21 @@ const tagLink = (tag: string) => {
         </div>
       </div>
 
-      <UButton
+      <TactButton
         v-if="meta.habrUrl"
         target="_blank"
         rel="noopener noreferrer"
-        icon="i-simple-icons-habr"
         color="primary"
         variant="soft"
-        class="mt-2"
-        block
+        class="mt-2 w-full"
         :href="meta.habrUrl"
       >
+        <Icon
+          name="i-simple-icons-habr"
+          class="size-4 shrink-0"
+        />
         {{ $t("pages.articles.readOnHabr") }}
-      </UButton>
+      </TactButton>
     </div>
   </AppRightSidebarCard>
 </template>

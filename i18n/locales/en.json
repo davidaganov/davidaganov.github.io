@@ -110,6 +110,7 @@
     "a11y": {
       "skipToContent": "Skip to main content",
       "openMenu": "Open site navigation menu",
+      "closeMenu": "Close site navigation menu",
       "docsPrimaryNav": "Documentation topics",
       "openSearchPalette": "Open search and navigation (Ctrl K or Cmd K)",
       "languageSelect": "Interface language",
@@ -173,7 +174,7 @@
     "home": {
       "description": "Frontend Developer — {frontendYears} years of commercial experience.",
       "getStarted": "Get started",
-      "disableAnimation": "Disable animation",
+      "backgroundAnimation": "Background animation",
       "scrollDown": "Scroll down",
       "ctaDesc": "Go to user guide",
       "viewMode": {
@@ -240,6 +241,8 @@
   },
   "components": {
     "cmd": {
+      "clear": "Clear search",
+      "retry": "Try a different query",
       "title": "Command palette",
       "description": "Search and navigate with keyboard commands",
       "placeholder": "Search documentation...",
@@ -248,6 +251,7 @@
       "resultsLabel": "Search results",
       "searchInputLabel": "Search query",
       "hints": {
+        "close": "to close",
         "navigate": "to navigate",
         "select": "to select"
       }

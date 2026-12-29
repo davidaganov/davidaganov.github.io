@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveOgImageFields } from "@app/utils/rss"
 import { useExperience } from "@base/composables/useExperience"
-import HomePage from "@base/components/pages/home/HomePage.vue"
+import HomePage from "@app/components/portfolio-home/HomePage.vue"
 
 const { t } = useI18n()
 const { frontendYears } = useExperience()
@@ -20,7 +20,7 @@ const homeOgFields = computed(() =>
 )
 
 definePageMeta({
-  layout: "home"
+  layout: "portfolio-home"
 })
 
 useSeoMeta({

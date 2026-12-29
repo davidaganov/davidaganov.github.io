@@ -3,7 +3,7 @@ import { useUiHeaderHeight } from "@base/composables/useUiHeaderHeight"
 import { useDocsHeaderNav } from "@docs/composables/useDocsHeaderNav"
 import AppHeaderNavLink from "@base/components/app/AppHeaderNavLink.vue"
 import AppMenuTrigger from "@base/components/app/AppMenuTrigger.vue"
-import BaseScrollbar from "@docs/components/base/BaseScrollbar.vue"
+import { TactScrollBlock } from "tact-ui"
 import UiGitHubStars from "@ui/components/UiGitHubStars.vue"
 import UiLanguageSwitcher from "@ui/components/UiLanguageSwitcher.vue"
 import UiLogo from "@ui/components/UiLogo.vue"
@@ -39,8 +39,9 @@ const { isDocsRoute, primaryTabs, trailingActions, mobileInlineTrailingTabs, act
     >
       <div class="container flex h-14 items-center gap-2 overflow-hidden">
         <div class="flex min-w-0 flex-1 items-center overflow-hidden pb-1">
-          <BaseScrollbar
+          <TactScrollBlock
             width="100%"
+            orientation="horizontal"
             :offset-y="5"
           >
             <nav
@@ -62,7 +63,7 @@ const { isDocsRoute, primaryTabs, trailingActions, mobileInlineTrailingTabs, act
                 :action="action"
               />
             </nav>
-          </BaseScrollbar>
+          </TactScrollBlock>
         </div>
 
         <div class="hidden items-center gap-1 lg:flex">

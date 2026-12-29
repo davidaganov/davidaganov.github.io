@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { parseDate } from "@internationalized/date"
+import { TactButton, TactDatePicker, TactInput, TactSelect, TactTabStrip } from "tact-ui"
 import { useDateCalculator } from "./useDateCalculator"
 
 const { t, locale } = useI18n()
@@ -11,30 +13,33 @@ const {
   amount,
   unit,
   direction,
-  df,
   intlDf,
   calculatedDate,
   result,
-  toJsDate,
   handleDateSelect,
   clearAll
 } = useDateCalculator(locale)
 
 const modeTabs = computed(() => [
-  { value: "difference", label: t("features.calculators.modes.difference") },
-  { value: "calculate", label: t("features.calculators.modes.calculate") }
+  { value: "difference" as const, label: t("features.calculators.modes.difference") },
+  { value: "calculate" as const, label: t("features.calculators.modes.calculate") }
 ])
 
+const selectMode = (value: string) => {
+  const tab = modeTabs.value.find((option) => option.value === value)
+  if (tab) mode.value = tab.value
+}
+
 const unitItems = computed(() => [
-  { label: t("features.calculators.units.days"), value: "days" },
-  { label: t("features.calculators.units.weeks"), value: "weeks" },
-  { label: t("features.calculators.units.months"), value: "months" },
-  { label: t("features.calculators.units.years"), value: "years" }
+  { label: t("features.calculators.units.days"), value: "days" as const },
+  { label: t("features.calculators.units.weeks"), value: "weeks" as const },
+  { label: t("features.calculators.units.months"), value: "months" as const },
+  { label: t("features.calculators.units.years"), value: "years" as const }
 ])
 
 const directionItems = computed(() => [
-  { label: t("features.calculators.directions.forward"), value: "forward" },
-  { label: t("features.calculators.directions.backward"), value: "backward" }
+  { label: t("features.calculators.directions.forward"), value: "forward" as const },
+  { label: t("features.calculators.directions.backward"), value: "backward" as const }
 ])
 </script>
 
@@ -44,153 +49,105 @@ const directionItems = computed(() => [
   >
     <div class="flex flex-col gap-4">
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <UTabs
-          v-model="mode"
-          color="primary"
+        <TactTabStrip
+          :model-value="mode"
+          variant="segmented"
+          rounded="sm"
           size="sm"
-          :content="false"
-          :items="modeTabs"
+          :options="modeTabs"
+          :ui="{ indicator: 'border-0 bg-primary-500', tab: 'aria-selected:text-gray-950' }"
+          @update:model-value="selectMode"
         />
-        <UButton
+        <TactButton
           class="w-full sm:w-auto"
           variant="soft"
-          icon="i-lucide-x"
           @click="clearAll"
         >
+          <Icon
+            name="i-lucide-x"
+            class="size-4"
+          />
           {{ $t("global.actions.clearAll") }}
-        </UButton>
+        </TactButton>
       </div>
 
       <div
         v-if="mode === 'difference'"
         class="grid gap-3 sm:grid-cols-2"
       >
-        <div class="space-y-1.5">
-          <label class="text-muted block text-xs">
-            {{ $t("features.calculators.fields.startDate") }}
-          </label>
-          <UPopover>
-            <UButton
-              class="w-full justify-start"
-              color="neutral"
-              variant="subtle"
-              icon="i-lucide-calendar"
-            >
-              {{
-                startDate
-                  ? df.format(toJsDate(startDate)!)
-                  : $t("features.calculators.placeholders.selectDate")
-              }}
-            </UButton>
-            <template #content>
-              <UCalendar
-                class="p-2"
-                :model-value="startDate"
-                @update:model-value="(val) => handleDateSelect('startDate', val)"
-              />
-            </template>
-          </UPopover>
-        </div>
+        <TactDatePicker
+          :label="$t('features.calculators.fields.startDate')"
+          :locale="locale"
+          :model-value="startDate?.toString() ?? ''"
+          @update:model-value="
+            (value) => handleDateSelect('startDate', value ? parseDate(value) : null)
+          "
+        />
 
-        <div class="space-y-1.5">
-          <label class="text-muted block text-xs">
-            {{ $t("features.calculators.fields.endDate") }}
-          </label>
-          <UPopover>
-            <UButton
-              class="w-full justify-start"
-              color="neutral"
-              variant="subtle"
-              icon="i-lucide-calendar"
-            >
-              {{
-                endDate
-                  ? df.format(toJsDate(endDate)!)
-                  : $t("features.calculators.placeholders.selectDate")
-              }}
-            </UButton>
-            <template #content>
-              <UCalendar
-                class="p-2"
-                :model-value="endDate"
-                @update:model-value="(val) => handleDateSelect('endDate', val)"
-              />
-            </template>
-          </UPopover>
-        </div>
+        <TactDatePicker
+          :label="$t('features.calculators.fields.endDate')"
+          :locale="locale"
+          :model-value="endDate?.toString() ?? ''"
+          @update:model-value="
+            (value) => handleDateSelect('endDate', value ? parseDate(value) : null)
+          "
+        />
       </div>
 
       <div
         v-else
         class="grid gap-3"
       >
-        <div class="space-y-1.5">
-          <label class="text-muted block text-xs">
-            {{ $t("features.calculators.fields.baseDate") }}
-          </label>
-          <UPopover>
-            <UButton
-              class="w-full justify-start"
-              color="neutral"
-              variant="subtle"
-              icon="i-lucide-calendar"
-            >
-              {{
-                baseDate
-                  ? df.format(toJsDate(baseDate)!)
-                  : $t("features.calculators.placeholders.selectDate")
-              }}
-            </UButton>
-            <template #content>
-              <UCalendar
-                v-model="baseDate"
-                class="p-2"
-              />
-            </template>
-          </UPopover>
-        </div>
+        <TactDatePicker
+          :label="$t('features.calculators.fields.baseDate')"
+          :locale="locale"
+          :model-value="baseDate?.toString() ?? ''"
+          @update:model-value="(value) => (baseDate = value ? parseDate(value) : null)"
+        />
 
         <div class="grid gap-3 sm:grid-cols-3">
           <div class="space-y-1.5">
             <label class="text-muted block text-xs">
               {{ $t("features.calculators.fields.amount") }}
             </label>
-            <UInput
-              v-model.number="amount"
+            <TactInput
+              :model-value="amount"
+              @update:model-value="amount = Number($event)"
               type="number"
               min="0"
               class="w-full"
-              :ui="{
-                base: 'bg-black/5 border-black/10 text-gray-900 ring-0 dark:bg-white/5 dark:border-white/10 dark:text-white'
-              }"
             />
           </div>
           <div class="space-y-1.5">
             <label class="text-muted block text-xs">
               {{ $t("features.calculators.fields.unit") }}
             </label>
-            <USelect
-              v-model="unit"
-              value-key="value"
+            <TactSelect
+              :model-value="unit"
+              @update:model-value="
+                (value) => {
+                  const option = unitItems.find((item) => item.value === value)
+                  if (option) unit = option.value
+                }
+              "
               class="w-full"
-              :items="unitItems"
-              :ui="{
-                base: 'bg-black/5 border-black/10 text-gray-900 ring-0 dark:bg-white/5 dark:border-white/10 dark:text-white'
-              }"
+              :options="unitItems"
             />
           </div>
           <div class="space-y-1.5">
             <label class="text-muted block text-xs">
               {{ $t("features.calculators.fields.direction") }}
             </label>
-            <USelect
-              v-model="direction"
-              value-key="value"
+            <TactSelect
+              :model-value="direction"
+              @update:model-value="
+                (value) => {
+                  const option = directionItems.find((item) => item.value === value)
+                  if (option) direction = option.value
+                }
+              "
               class="w-full"
-              :items="directionItems"
-              :ui="{
-                base: 'bg-black/5 border-black/10 text-gray-900 ring-0 dark:bg-white/5 dark:border-white/10 dark:text-white'
-              }"
+              :options="directionItems"
             />
           </div>
         </div>

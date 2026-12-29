@@ -43,7 +43,7 @@ const switchToOriginalPath = computed(() => {
         <div
           class="flex shrink-0 items-center justify-center rounded-full bg-amber-100 p-3 text-amber-600 ring-4 ring-amber-50 dark:bg-amber-500/20 dark:text-amber-400 dark:ring-amber-500/10"
         >
-          <UIcon
+          <Icon
             name="i-lucide-languages"
             class="size-6"
           />
@@ -64,7 +64,7 @@ const switchToOriginalPath = computed(() => {
           :to="switchToOriginalPath"
         >
           {{ $t("pages.articles.translationWarning.readOriginal") }}
-          <UIcon
+          <Icon
             name="i-lucide-arrow-right"
             class="size-3.5 transition-transform group-hover:translate-x-0.5"
           />

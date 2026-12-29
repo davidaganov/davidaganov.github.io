@@ -76,7 +76,7 @@ const {
       v-if="totalFiltered === 0"
       class="rounded-xl border border-white/5 bg-white/3 p-8 text-center"
     >
-      <UIcon
+      <Icon
         class="text-muted mx-auto size-12 opacity-50"
         name="i-lucide-file-text"
       />

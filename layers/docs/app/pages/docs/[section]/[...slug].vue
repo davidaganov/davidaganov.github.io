@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { TactBreadcrumb } from "tact-ui"
 import { useDocsRoute } from "@docs/composables/docs/useDocsRoute"
 import { useDocsSeo } from "@docs/composables/docs/useDocsSeo"
 import { useContentPageHighlightAck } from "@docs/composables/nav/useContentPageHighlightAck"
@@ -50,7 +51,7 @@ useContentPageHighlightAck(pageMeta)
 
   <div v-else-if="collectionItem || page">
     <div class="mb-6 flex items-center justify-between gap-4">
-      <UBreadcrumb
+      <TactBreadcrumb
         v-if="breadcrumbs.length"
         :items="breadcrumbs"
       />

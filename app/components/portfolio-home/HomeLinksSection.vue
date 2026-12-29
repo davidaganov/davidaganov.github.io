@@ -1,11 +1,13 @@
 <script setup lang="ts">
+import { Icon } from "#components"
+import { TactTabStrip } from "tact-ui"
 import { useMediaQuery } from "@vueuse/core"
 import { useLinksGistClient } from "@api/composables/useLinksGistClient"
 import { useDocsSectionEntry } from "@docs/composables/docs/useDocsSectionEntry"
-import HomeLinkCard from "@base/components/pages/home/HomeLinkCard.vue"
-import type { LocalizedLink } from "@base/components/pages/home/HomeLinkCard.vue"
-import HomeLinkCardSkeleton from "@base/components/pages/home/HomeLinkCardSkeleton.vue"
-import HomeLinksEmpty from "@base/components/pages/home/HomeLinksEmpty.vue"
+import HomeLinkCard from "@app/components/portfolio-home/HomeLinkCard.vue"
+import type { LocalizedLink } from "@app/components/portfolio-home/HomeLinkCard.vue"
+import HomeLinkCardSkeleton from "@app/components/portfolio-home/HomeLinkCardSkeleton.vue"
+import HomeLinksEmpty from "@app/components/portfolio-home/HomeLinksEmpty.vue"
 import type { Link } from "@api/types"
 import { VIEW_MODE } from "@base/types"
 
@@ -22,13 +24,15 @@ const { links, error, pending } = useLinksGistClient()
 const viewModeItems = computed(() => [
   {
     value: VIEW_MODE.PROFESSIONAL,
-    icon: "i-lucide-briefcase",
-    label: t("pages.home.viewMode.professional")
+    icon: () => h(Icon, { name: "i-lucide-briefcase", class: "size-4" }),
+    label: "",
+    ariaLabel: t("pages.home.viewMode.professional")
   },
   {
     value: VIEW_MODE.PERSONAL,
-    icon: "i-lucide-user",
-    label: t("pages.home.viewMode.personal")
+    icon: () => h(Icon, { name: "i-lucide-user", class: "size-4" }),
+    label: "",
+    ariaLabel: t("pages.home.viewMode.personal")
   }
 ])
 
@@ -83,34 +87,19 @@ const cardEnter = (idx: number) => ({
             {{ $t("layout.navigation.menu.contacts") }}
           </h2>
 
-          <div
-            class="flex max-h-10 rounded-full border border-black/10 bg-black/5 p-1 backdrop-blur-md dark:border-white/10 dark:bg-white/5"
-            role="tablist"
+          <TactTabStrip
+            v-model="mode"
+            variant="segmented"
+            rounded="full"
+            size="md"
+            :options="viewModeItems"
             :aria-label="$t('pages.home.viewMode.label')"
-          >
-            <button
-              v-for="item in viewModeItems"
-              type="button"
-              role="tab"
-              class="rounded-full px-4 py-2 text-sm font-medium transition-colors"
-              :class="
-                mode === item.value
-                  ? 'text-primary-600 bg-black/10 dark:bg-white/10 dark:text-white'
-                  : 'hover:text-primary-700 text-gray-500 dark:text-gray-400 dark:hover:text-white'
-              "
-              :aria-label="item.label"
-              :aria-selected="mode === item.value"
-              :title="item.label"
-              :key="item.value"
-              @click="mode = item.value"
-            >
-              <UIcon
-                class="size-4"
-                aria-hidden="true"
-                :name="item.icon"
-              />
-            </button>
-          </div>
+            :ui="{
+              root: 'gap-1.5 bg-black/5 backdrop-blur-md dark:bg-white/5 [--ui-control-h-md:2.625rem] [--ui-control-inset-md:0.25rem]',
+              tab: 'aspect-square justify-center px-0 text-gray-500 dark:text-gray-400 aria-selected:text-primary-600 dark:aria-selected:text-white',
+              indicator: 'border-0 bg-black/10 shadow-none dark:bg-white/10'
+            }"
+          />
         </div>
       </div>
 

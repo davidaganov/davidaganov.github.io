@@ -2,7 +2,7 @@
 title: Калькулятор времени
 description: Выполняйте арифметические операции с интервалами времени в формате часы:минуты:секунды.
 icon: i-lucide-clock-3
-dependencies: ["@nuxt/ui"]
+dependencies: ["tact-ui"]
 tags:
   - калькуляторы
   - время

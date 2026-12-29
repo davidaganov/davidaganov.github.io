@@ -26,6 +26,11 @@ export default defineNuxtConfig({
     "@nuxt/fonts"
   ],
 
+  vite: {
+    resolve: { dedupe: ["vue", "reka-ui", "@vueuse/core"] },
+    ssr: { noExternal: ["tact-ui", "@lucide/vue", "reka-ui", "@vueuse/core"] }
+  },
+
   site: {
     url: siteUrl,
     name: "Aganov.dev"
@@ -102,6 +107,10 @@ export default defineNuxtConfig({
     enabled: false
   },
 
+  devServer: {
+    port: 3465
+  },
+
   runtimeConfig: {
     githubToken: process.env.NUXT_GITHUB_TOKEN || "",
     public: {
@@ -160,7 +169,7 @@ export default defineNuxtConfig({
   colorMode: {
     preference: "dark",
     fallback: "dark",
-    classSuffix: ""
+    classSuffix: "-nuxt"
   },
 
   components: {

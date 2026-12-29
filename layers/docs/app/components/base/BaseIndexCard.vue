@@ -31,7 +31,7 @@ const tagClass = (tag: string) => {
           <span
             class="flex items-center gap-1.5 text-sm font-semibold text-gray-900 dark:text-white/85"
           >
-            <UIcon
+            <Icon
               class="size-4 shrink-0 text-gray-500 dark:text-gray-400"
               :name="icon"
             />
@@ -44,7 +44,7 @@ const tagClass = (tag: string) => {
             {{ article.description }}
           </p>
         </div>
-        <UIcon
+        <Icon
           class="group-hover:text-primary-700 dark:group-hover:text-primary-400 size-4 shrink-0 text-gray-500 transition-colors sm:size-5 dark:text-gray-400"
           name="i-lucide-arrow-right"
         />
@@ -63,7 +63,7 @@ const tagClass = (tag: string) => {
           v-if="article.meta?.publishedAt"
           class="text-muted flex items-center gap-1.5 text-xs"
         >
-          <UIcon
+          <Icon
             class="size-3.5"
             name="i-lucide-calendar"
           />
@@ -74,7 +74,7 @@ const tagClass = (tag: string) => {
           v-if="article.meta?.habrUrl"
           class="text-primary-700 dark:text-primary-400 flex items-center gap-1.5 text-xs"
         >
-          <UIcon
+          <Icon
             class="size-3.5"
             name="i-simple-icons-habr"
           />
@@ -85,7 +85,7 @@ const tagClass = (tag: string) => {
           v-if="article.meta?.hasArchive"
           class="flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-400"
         >
-          <UIcon
+          <Icon
             class="size-3.5"
             name="i-lucide-file-archive"
           />

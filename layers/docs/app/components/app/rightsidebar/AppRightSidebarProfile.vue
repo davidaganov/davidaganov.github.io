@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { TactButton } from "tact-ui"
 import { useAvatar } from "@base/composables/useAvatar"
 import { USERNAME } from "@base/constants"
 import AppRightSidebarCard from "@docs/components/app/rightsidebar/AppRightSidebarCard.vue"
@@ -41,7 +42,7 @@ const { avatarUrl } = useAvatar()
           class="absolute right-0.5 -bottom-0.5 flex size-4 items-center justify-center rounded-full"
           :class="props.platformBg"
         >
-          <UIcon
+          <Icon
             :name="props.platformIcon"
             :class="props.iconColorClass"
           />
@@ -73,17 +74,19 @@ const { avatarUrl } = useAvatar()
       />
     </div>
 
-    <UButton
+    <TactButton
       target="_blank"
       rel="noopener noreferrer"
       color="primary"
       variant="soft"
-      class="mt-3"
-      block
-      :icon="props.platformIcon"
+      class="mt-3 w-full"
       :href="props.platformUrl"
     >
+      <Icon
+        :name="props.platformIcon"
+        class="size-4 shrink-0"
+      />
       {{ props.platformLabel }}
-    </UButton>
+    </TactButton>
   </AppRightSidebarCard>
 </template>

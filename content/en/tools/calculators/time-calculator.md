@@ -2,7 +2,7 @@
 title: Time Calculator
 description: Perform arithmetic operations with time intervals in hours:minutes:seconds format.
 icon: i-lucide-clock-3
-dependencies: ["@nuxt/ui"]
+dependencies: ["tact-ui"]
 tags:
   - calculators
   - time

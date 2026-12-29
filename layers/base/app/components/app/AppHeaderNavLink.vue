@@ -41,7 +41,7 @@ const classes = computed(() => {
     :title="variant === 'icon' ? resolvedAriaLabel : undefined"
   >
     <div class="relative mt-1">
-      <UIcon
+      <Icon
         class="size-4 shrink-0"
         aria-hidden="true"
         :name="action.icon"

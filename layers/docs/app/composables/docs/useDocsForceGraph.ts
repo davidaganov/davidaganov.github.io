@@ -1,5 +1,6 @@
 import { forceX, forceY } from "d3-force-3d"
 import type ForceGraph from "force-graph"
+import { usePortfolioTheme } from "@app/composables/usePortfolioTheme"
 import { mapNodeRelSize } from "@docs/utils/force-graph/display"
 import {
   buildAdjacency,
@@ -18,11 +19,11 @@ export const useDocsForceGraph = (
   onNodeClick: (node: DocsGraphNode) => void
 ) => {
   const { t } = useI18n()
-  const colorMode = useColorMode()
+  const { isDark } = usePortfolioTheme()
 
   const graphRef = shallowRef<ForceGraph | null>(null)
 
-  const isGraphDark = ref(colorMode.value === "dark")
+  const isGraphDark = ref(isDark.value)
 
   const highlightState = createHighlightState()
 
@@ -191,7 +192,7 @@ export const useDocsForceGraph = (
   )
 
   watch(
-    () => colorMode.value,
+    () => (isDark.value ? "dark" : "light"),
     (mode) => {
       isGraphDark.value = mode === "dark"
       redrawGraph()

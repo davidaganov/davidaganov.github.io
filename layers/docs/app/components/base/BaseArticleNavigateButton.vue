@@ -32,13 +32,13 @@ const alignClass = computed(() =>
       class="flex items-center gap-1.5 text-sm font-semibold text-gray-900 dark:text-white/85"
       :class="{ 'justify-end': !isPrev }"
     >
-      <UIcon
+      <Icon
         v-if="isPrev"
         name="i-lucide-arrow-left"
         class="group-hover:text-primary-700 dark:group-hover:text-primary-400 size-4 shrink-0 text-gray-500 transition-colors dark:text-gray-400"
       />
       {{ page.title }}
-      <UIcon
+      <Icon
         v-if="!isPrev"
         name="i-lucide-arrow-right"
         class="group-hover:text-primary-700 dark:group-hover:text-primary-400 size-4 shrink-0 text-gray-500 transition-colors dark:text-gray-400"

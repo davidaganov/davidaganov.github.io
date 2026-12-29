@@ -31,7 +31,7 @@ defineProps<{
       </p>
       <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-500 dark:text-gray-400">
         <span class="inline-flex items-center gap-1.5">
-          <UIcon
+          <Icon
             name="i-lucide-calendar"
             aria-hidden="true"
             class="size-3.5 shrink-0"
@@ -39,7 +39,7 @@ defineProps<{
           {{ job.period }}
         </span>
         <span class="inline-flex items-center gap-1.5">
-          <UIcon
+          <Icon
             name="i-lucide-map-pin"
             aria-hidden="true"
             class="size-3.5 shrink-0"

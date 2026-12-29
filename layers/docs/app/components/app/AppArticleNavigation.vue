@@ -27,12 +27,12 @@ const { prevPage, nextPage, githubMdUrl } = useDocsFlatNav(docsPath)
         class="inline-flex items-center gap-1.5 text-sm text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200"
         :href="githubMdUrl"
       >
-        <UIcon
+        <Icon
           name="i-lucide-pencil"
           class="size-3.5"
         />
         <span>{{ $t("docs.nav.editOnGitHub") }}</span>
-        <UIcon
+        <Icon
           name="i-lucide-arrow-up-right"
           class="size-3.5"
         />
@@ -41,7 +41,7 @@ const { prevPage, nextPage, githubMdUrl } = useDocsFlatNav(docsPath)
         class="inline-flex items-center gap-1.5 text-sm text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200"
         :to="localePath('/docs/graph')"
       >
-        <UIcon
+        <Icon
           name="i-lucide-git-fork"
           class="size-3.5"
         />

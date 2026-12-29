@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useBreakpoints } from "@vueuse/core"
 import AppRightSidebarContent from "@docs/components/app/rightsidebar/AppRightSidebarContent.vue"
-import BaseScrollbar from "@docs/components/base/BaseScrollbar.vue"
+import { TactScrollBlock } from "tact-ui"
 import { TYPE_PAGE } from "@docs/types"
 
 const RIGHT_SIDEBAR_TARGET = "#app-right-sidebar-root"
@@ -61,14 +61,15 @@ onMounted(() => {
       :to="RIGHT_SIDEBAR_TARGET"
     >
       <aside class="sticky top-(--ui-header-height) overflow-x-hidden overflow-y-hidden pt-4">
-        <BaseScrollbar
+        <TactScrollBlock
           height="calc(100vh - var(--ui-header-height))"
+          :offset-x="14"
           class="overflow-x-hidden"
         >
           <div class="pb-8">
             <AppRightSidebarContent v-bind="props" />
           </div>
-        </BaseScrollbar>
+        </TactScrollBlock>
       </aside>
     </Teleport>
 

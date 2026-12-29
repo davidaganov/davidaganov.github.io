@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { TactButton } from "tact-ui"
 import { useExperience } from "@base/composables/useExperience"
 import { useResumeData } from "@base/composables/useResumeData"
 import { useResumePdf } from "@base/composables/useResumePdf"
@@ -56,26 +57,34 @@ const contactLinks = computed(() => [
     </dl>
 
     <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-      <UButton
+      <TactButton
         size="lg"
         color="primary"
         variant="solid"
-        icon="i-simple-icons-telegram"
         target="_blank"
         rel="noopener noreferrer"
         :href="contacts.telegramUrl"
-        :label="contacts.telegram"
-      />
-      <UButton
+      >
+        <Icon
+          name="i-simple-icons-telegram"
+          class="size-4"
+        />
+        {{ contacts.telegram }}
+      </TactButton>
+      <TactButton
         size="lg"
         color="neutral"
         variant="outline"
-        icon="i-lucide-download"
         :loading="isGenerating"
         :disabled="isGenerating"
-        :label="isGenerating ? $t('pages.resume.generatingPdf') : $t('global.actions.download')"
         @click="downloadPdf"
-      />
+      >
+        <Icon
+          name="i-lucide-download"
+          class="size-4"
+        />
+        {{ isGenerating ? $t("pages.resume.generatingPdf") : $t("global.actions.download") }}
+      </TactButton>
     </div>
 
     <nav
@@ -90,7 +99,7 @@ const contactLinks = computed(() => [
         :key="link.label"
         :href="link.href"
       >
-        <UIcon
+        <Icon
           aria-hidden="true"
           class="size-3.5"
           :name="link.icon"

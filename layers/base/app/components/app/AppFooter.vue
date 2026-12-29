@@ -74,7 +74,7 @@ const repositoryLinkTitle = computed(() => {
                 :title="item.title"
                 :aria-label="item.ariaLabel"
               >
-                <UIcon
+                <Icon
                   aria-hidden="true"
                   class="size-3.5 opacity-55 transition-opacity group-hover:opacity-100"
                   :name="item.icon"
@@ -100,7 +100,7 @@ const repositoryLinkTitle = computed(() => {
                 class="group inline-flex items-center gap-2.5 text-sm font-medium text-gray-700 transition-colors hover:text-gray-950 dark:text-gray-300 dark:hover:text-white"
                 :to="localePath(section.to)"
               >
-                <UIcon
+                <Icon
                   aria-hidden="true"
                   class="size-3.5 opacity-55 transition-opacity group-hover:opacity-100"
                   :name="section.icon"
@@ -132,7 +132,7 @@ const repositoryLinkTitle = computed(() => {
                   class="flex min-w-8 shrink-0 items-center gap-0.5 text-[10px] text-amber-700 tabular-nums dark:text-amber-400/90"
                   :class="{ invisible: loading }"
                 >
-                  <UIcon
+                  <Icon
                     name="i-heroicons-star-20-solid"
                     aria-hidden="true"
                     class="size-3"
@@ -166,7 +166,7 @@ const repositoryLinkTitle = computed(() => {
                 rel="noopener noreferrer"
                 :href="item.href"
               >
-                <UIcon
+                <Icon
                   aria-hidden="true"
                   class="size-3.5 opacity-55 transition-opacity group-hover:opacity-100"
                   :name="item.icon"
@@ -199,13 +199,13 @@ const repositoryLinkTitle = computed(() => {
           :href="REPO_URL"
           :title="repositoryLinkTitle"
         >
-          <UIcon
+          <Icon
             name="i-simple-icons-github"
             aria-hidden="true"
             class="size-4 opacity-80 transition-opacity group-hover:opacity-100"
           />
           <span>{{ $t("layout.footer.repository") }}</span>
-          <UIcon
+          <Icon
             name="i-lucide-arrow-up-right"
             aria-hidden="true"
             class="size-4 opacity-50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

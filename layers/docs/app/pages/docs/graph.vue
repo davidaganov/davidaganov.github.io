@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { TactAlert } from "tact-ui"
 import AppGraph from "@docs/components/app/graph/AppGraph.vue"
 import type { DocsGraphFile } from "@docs/types"
 
@@ -25,10 +26,10 @@ const graphFile = computed(() => data.value)
 
 <template>
   <div class="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
-    <UAlert
+    <TactAlert
       v-if="error"
       color="warning"
-      variant="subtle"
+      variant="soft"
       class="shrink-0 px-4 pt-4"
       :title="$t('global.status.error')"
       :description="$t('docs.graph.missingJson')"

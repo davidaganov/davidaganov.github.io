@@ -110,6 +110,7 @@
     "a11y": {
       "skipToContent": "Перейти к основному содержимому",
       "openMenu": "Открыть меню навигации",
+      "closeMenu": "Закрыть меню навигации",
       "docsPrimaryNav": "Темы документации",
       "openSearchPalette": "Открыть поиск и навигацию (Ctrl K или Cmd K)",
       "languageSelect": "Язык интерфейса",
@@ -173,7 +174,7 @@
     "home": {
       "description": "Фронтенд-разработчик — {frontendYears} лет коммерческого опыта.",
       "getStarted": "Начать",
-      "disableAnimation": "Без анимации",
+      "backgroundAnimation": "Анимация фона",
       "scrollDown": "Листай вниз",
       "ctaDesc": "Перейти к руководству пользователя",
       "viewMode": {
@@ -240,6 +241,8 @@
   },
   "components": {
     "cmd": {
+      "clear": "Очистить поиск",
+      "retry": "Попробуйте другой запрос",
       "title": "Командная палитра",
       "description": "Поиск и навигация с помощью клавиатурных команд",
       "placeholder": "Поиск по документации...",
@@ -248,6 +251,7 @@
       "resultsLabel": "Результаты поиска",
       "searchInputLabel": "Строка поиска",
       "hints": {
+        "close": "закрыть",
         "navigate": "для навигации",
         "select": "для выбора"
       }

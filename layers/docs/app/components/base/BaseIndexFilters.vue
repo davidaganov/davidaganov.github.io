@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { TactButton, TactPillGroup, TactTabStrip, type PillGroupOption } from "tact-ui"
 import { SORT_ORDER, SOURCE_FILTER } from "@docs/types"
 
 const props = withDefaults(
@@ -37,15 +38,18 @@ const sourceFilterTabs = computed(() => [
 
 const sourceFilterModel = computed({
   get: () => props.sourceFilter,
-  set: (v) => emit("update:sourceFilter", v)
+  set: (value: string) => {
+    const tab = sourceFilterTabs.value.find((option) => option.value === value)
+    if (tab) emit("update:sourceFilter", tab.value)
+  }
 })
 
-const isTagSelected = (tag: string) => props.selectedTags.includes(tag)
-
-const getTagButtonClass = (tag: string) =>
-  isTagSelected(tag)
-    ? "bg-primary-200/50 dark:bg-primary-500/15 text-primary-600 dark:text-primary-300 border-primary-500/20 dark:border-primary-500/50"
-    : "text-muted bg-black/5 dark:bg-white/5 border-black/5 dark:border-white/10 hover:bg-black/10 dark:hover:bg-white/10 hover:text-gray-900 dark:hover:text-white"
+const tagOptions = computed<PillGroupOption[]>(() =>
+  props.allTags.map((tag) => ({
+    value: tag,
+    label: tag
+  }))
+)
 
 const handleSort = () => {
   emit("toggleSort")
@@ -73,51 +77,63 @@ const handleReset = () => {
         {{ $t(props.subtitleKey) }}
       </p>
 
-      <UTabs
+      <TactTabStrip
         v-if="props.showSourceTabs"
         v-model="sourceFilterModel"
-        :content="false"
-        :items="sourceFilterTabs"
+        variant="segmented"
+        rounded="sm"
+        size="sm"
+        :aria-label="$t('layout.navigation.menu.articles')"
+        :options="sourceFilterTabs"
         :ui="{
-          list: 'rounded-lg border border-black/8 bg-black/2 dark:border-white/8 dark:bg-white/2 py-0.5 px-1',
-          trigger:
-            'rounded-md px-3 py-1.5 text-xs font-medium data-[state=active]:text-primary-600 dark:data-[state=active]:text-white data-[state=inactive]:text-muted data-[state=inactive]:hover:text-primary-500 dark:data-[state=inactive]:hover:text-white',
+          root: 'rounded-lg border border-black/8 bg-black/2 dark:border-white/8 dark:bg-white/2 py-0.5 px-1',
+          tab: 'rounded-md px-3 py-1.5 text-xs font-medium aria-selected:text-primary-600 dark:aria-selected:text-white aria-[selected=false]:text-muted aria-[selected=false]:hover:text-primary-500 dark:aria-[selected=false]:hover:text-white',
           indicator: 'rounded-md bg-black/5 dark:bg-white/8'
         }"
       />
     </div>
 
-    <div
-      v-if="allTags.length"
-      class="flex flex-wrap items-center gap-1.5"
+    <TactPillGroup
+      v-if="props.allTags.length"
+      variant="soft"
+      :options="tagOptions"
+      :selected-values="props.selectedTags"
+      @toggle="handleTag"
     >
-      <UButton
-        variant="ghost"
-        size="xs"
-        :icon="sortIcon"
-        :class="sortOrder === SORT_ORDER.DESC ? 'text-primary-600 dark:text-white' : 'text-muted'"
-        @click="handleSort"
-      />
+      <template #leading>
+        <TactButton
+          variant="ghost"
+          size="xs"
+          icon
+          :class="
+            props.sortOrder === SORT_ORDER.DESC ? 'text-primary-600 dark:text-white' : 'text-muted'
+          "
+          :aria-label="$t('pages.articles.sort.newest')"
+          @click="handleSort"
+        >
+          <Icon
+            :name="props.sortIcon"
+            class="size-4 shrink-0"
+          />
+        </TactButton>
+      </template>
 
-      <UButton
-        v-for="tag in allTags"
-        variant="ghost"
-        size="xs"
-        :class="getTagButtonClass(tag)"
-        :key="tag"
-        @click="handleTag(tag)"
-      >
-        {{ tag }}
-      </UButton>
-
-      <UButton
-        v-if="hasActiveFilters"
-        icon="i-lucide-x"
-        variant="ghost"
-        size="xs"
-        class="ml-auto"
-        @click="handleReset"
-      />
-    </div>
+      <template #trailing>
+        <TactButton
+          v-if="props.hasActiveFilters"
+          variant="ghost"
+          size="xs"
+          icon
+          class="ml-auto"
+          :aria-label="$t('global.actions.clearAll')"
+          @click="handleReset"
+        >
+          <Icon
+            name="i-lucide-x"
+            class="size-4 shrink-0"
+          />
+        </TactButton>
+      </template>
+    </TactPillGroup>
   </div>
 </template>

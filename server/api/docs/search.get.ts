@@ -8,7 +8,6 @@ export default defineEventHandler(async (event: H3Event) => {
   const q = String(query.q || "").trim()
   const locale = String(query.locale || "ru")
 
-  if (!q) return []
   if (!getLocaleCodes().includes(locale)) {
     throw createError({ statusCode: 400, statusMessage: "Invalid locale" })
   }

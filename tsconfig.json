@@ -2,6 +2,7 @@
   "extends": "./.nuxt/tsconfig.json",
   "compilerOptions": {
     "paths": {
+      "#components": ["./.nuxt/components.d.ts"],
       "@/*": ["./*"],
       "@app": ["./app"],
       "@app/*": ["./app/*"],

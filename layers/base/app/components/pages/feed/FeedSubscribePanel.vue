@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { TactButton, TactInput } from "tact-ui"
 import { getRssReaderSubscribeUrl } from "@app/utils/rss"
 import type { RssFeedUrls } from "@app/types"
 
@@ -55,31 +56,45 @@ const readerLinks = computed(() => [
       >
         {{ $t("pages.feed.feedUrlLabel") }}
       </label>
-      <div class="flex flex-col gap-2 sm:flex-row">
-        <input
+      <div
+        class="flex flex-col gap-2 [--feed-control-height:2.75rem] [--ui-button-height-md:var(--feed-control-height)] [--ui-input-height-md:var(--feed-control-height)] sm:flex-row sm:items-center"
+      >
+        <TactInput
           id="feed-url-input"
           type="url"
           readonly
-          class="min-h-11 flex-1 rounded-lg border border-black/10 bg-white/60 px-3 py-2 font-mono text-xs text-gray-800 sm:text-sm dark:border-white/10 dark:bg-black/30 dark:text-gray-100"
-          :value="primaryFeedUrl"
+          class="min-w-0 flex-1"
+          :ui="{
+            field: 'rounded-lg border-black/10 bg-white/60 dark:border-white/10 dark:bg-black/30',
+            input: 'font-mono text-xs text-gray-800 sm:text-sm dark:text-gray-100'
+          }"
+          :model-value="primaryFeedUrl"
         />
-        <div class="flex shrink-0 gap-2">
-          <UButton
+        <div class="flex shrink-0 flex-wrap items-center gap-2">
+          <TactButton
             color="primary"
             variant="solid"
-            icon="i-lucide-copy"
-            :label="copied ? $t('global.actions.copied') : $t('pages.feed.copy')"
             @click="copyFeedUrl"
-          />
-          <UButton
+          >
+            <Icon
+              name="i-lucide-copy"
+              class="size-4"
+            />
+            {{ copied ? $t("global.actions.copied") : $t("pages.feed.copy") }}
+          </TactButton>
+          <TactButton
             color="neutral"
             variant="outline"
-            icon="i-lucide-rss"
             target="_blank"
             rel="noopener noreferrer"
-            :label="$t('pages.feed.openXml')"
             :href="primaryFeedUrl"
-          />
+          >
+            <Icon
+              name="i-lucide-rss"
+              class="size-4"
+            />
+            {{ $t("pages.feed.openXml") }}
+          </TactButton>
         </div>
       </div>
     </div>
@@ -89,7 +104,7 @@ const readerLinks = computed(() => [
         {{ $t("pages.feed.addToReader") }}
       </p>
       <div class="mt-2 flex flex-wrap gap-2">
-        <UButton
+        <TactButton
           v-for="reader in readerLinks"
           color="neutral"
           variant="soft"
@@ -97,9 +112,10 @@ const readerLinks = computed(() => [
           target="_blank"
           rel="noopener noreferrer"
           :key="reader.id"
-          :label="reader.label"
           :href="reader.href"
-        />
+        >
+          {{ reader.label }}
+        </TactButton>
       </div>
     </div>
   </section>

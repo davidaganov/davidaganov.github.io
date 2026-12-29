@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { TactButton } from "tact-ui"
 interface Props {
   /** The target URL for internal navigation (NuxtLink) */
   to?: string | object
@@ -51,43 +52,27 @@ const componentProps = computed(() => {
  */
 const classes = computed(() => {
   return [
-    "group cursor-pointer inline-flex items-center transition-all duration-200 rounded-lg text-sm font-medium whitespace-nowrap",
+    "group cursor-pointer inline-flex items-center transition-all duration-200 rounded-lg h-auto text-sm font-medium whitespace-nowrap",
     // Layout variant
-    props.isIcon ? "size-9 justify-center shrink-0" : "px-3 py-2 gap-3",
+    props.isIcon ? "size-9 justify-center shrink-0" : "justify-start px-3 py-2 gap-3",
     // State variant
     props.active
-      ? "bg-primary-200/50 dark:bg-primary-500/10 text-primary-800 dark:text-primary-400"
-      : "text-muted hover:bg-black/5 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white"
+      ? "bg-primary-200/50 hover:bg-primary-200/70 dark:bg-primary-500/10 dark:hover:bg-primary-500/15 text-primary-800 dark:text-primary-400"
+      : "text-muted bg-transparent hover:bg-black/5 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white"
   ]
 })
 </script>
 
 <template>
-  <NuxtLink
-    v-if="props.to"
+  <TactButton
     v-bind="componentProps"
-    :aria-current="props.active ? 'page' : undefined"
+    variant="ghost"
+    color="neutral"
+    :icon="props.isIcon"
+    :aria-current="props.to && props.active ? 'page' : undefined"
     :aria-label="props.ariaLabel"
-    :class="classes"
+    :ui="{ root: classes.join(' ') }"
   >
     <slot />
-  </NuxtLink>
-
-  <a
-    v-else-if="props.href"
-    v-bind="componentProps"
-    :aria-label="props.ariaLabel"
-    :class="classes"
-  >
-    <slot />
-  </a>
-
-  <button
-    v-else
-    v-bind="componentProps"
-    :aria-label="props.ariaLabel"
-    :class="classes"
-  >
-    <slot />
-  </button>
+  </TactButton>
 </template>

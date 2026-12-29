@@ -35,7 +35,7 @@ const isExternal = computed(() => props.external || (props.href?.startsWith("htt
     :rel="isExternal ? 'noopener noreferrer' : undefined"
   >
     <div class="flex items-center gap-1.5">
-      <UIcon
+      <Icon
         v-if="props.icon"
         class="size-3 shrink-0 opacity-70"
         :name="props.icon"
@@ -68,14 +68,14 @@ const isExternal = computed(() => props.external || (props.href?.startsWith("htt
         :class="{ 'dark:bg-white/10! dark:text-white/70!': !props.tag.color }"
       >
         {{ props.tag.text }}
-        <UIcon
+        <Icon
           v-if="props.tag.icon"
           class="-mt-px size-2.5 opacity-60"
           :name="props.tag.icon"
         />
       </span>
     </div>
-    <UIcon
+    <Icon
       v-if="props.trailingIcon"
       class="size-3 shrink-0 opacity-60"
       :name="props.trailingIcon"

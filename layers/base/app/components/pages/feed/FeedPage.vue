@@ -45,7 +45,7 @@ const selectCategory = (category: string | null) => {
         <div
           class="flex size-11 shrink-0 items-center justify-center rounded-xl border border-orange-500/20 bg-orange-500/10 text-orange-600 dark:border-orange-400/25 dark:bg-orange-500/15 dark:text-orange-300"
         >
-          <UIcon
+          <Icon
             name="i-lucide-rss"
             aria-hidden="true"
             class="size-5"
@@ -87,7 +87,7 @@ const selectCategory = (category: string | null) => {
             :to="localePath(ROUTE_PATH.DOCS)"
           >
             {{ $t("pages.feed.viewAllDocs") }}
-            <UIcon
+            <Icon
               name="i-lucide-arrow-right"
               aria-hidden="true"
               class="size-4"

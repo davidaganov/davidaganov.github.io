@@ -31,7 +31,7 @@ const {
           :aria-label="item.ariaLabelKey ? $t(item.ariaLabelKey) : undefined"
         >
           <div class="flex min-w-0 flex-1 items-center gap-3">
-            <UIcon
+            <Icon
               v-if="item.icon"
               class="size-4 shrink-0 opacity-70 transition-opacity group-hover:opacity-100"
               aria-hidden="true"
@@ -54,7 +54,7 @@ const {
           :aria-label="expandableLabel"
           @click.prevent.stop="toggleOpen"
         >
-          <UIcon
+          <Icon
             name="i-lucide-chevron-down"
             class="size-4.5 opacity-70 transition-[transform,opacity] duration-200 group-hover:opacity-100"
             aria-hidden="true"
@@ -74,7 +74,7 @@ const {
       :aria-label="expandableLabel"
       @click="toggleOpen"
     >
-      <UIcon
+      <Icon
         v-if="item.icon"
         class="size-4 shrink-0 opacity-70 transition-opacity hover:opacity-100"
         aria-hidden="true"
@@ -85,7 +85,7 @@ const {
         v-if="props.item.highlight"
         :kind="props.item.highlight"
       />
-      <UIcon
+      <Icon
         name="i-lucide-chevron-down"
         class="size-3.5 shrink-0 transition-transform duration-200"
         aria-hidden="true"

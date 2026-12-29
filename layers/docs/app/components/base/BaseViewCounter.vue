@@ -19,7 +19,7 @@ const { views, loading } = useContentViews(viewSlug)
       v-if="views !== null"
       class="absolute top-0 right-0 inline-flex items-center gap-1.5 rounded-full border border-gray-300 bg-gray-50 px-2.5 py-1 text-xs font-medium text-gray-600 backdrop-blur-md md:top-5 md:right-5 dark:border-white/10 dark:bg-black/40 dark:text-white/60"
     >
-      <UIcon
+      <Icon
         name="i-lucide-eye"
         class="size-3.5 shrink-0"
       />

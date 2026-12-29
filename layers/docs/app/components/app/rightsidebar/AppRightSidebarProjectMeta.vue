@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { TactButton } from "tact-ui"
 import { useProjectStats } from "@api/composables/useProjectStats"
 import AppRightSidebarCard from "@docs/components/app/rightsidebar/AppRightSidebarCard.vue"
 import UiBadge from "@ui/components/UiBadge.vue"
@@ -98,18 +99,20 @@ const githubStars = computed(() => {
       </div>
     </div>
 
-    <UButton
+    <TactButton
       v-if="meta.githubUrl"
-      block
-      class="mt-2"
+      class="mt-2 w-full"
       target="_blank"
       rel="noopener noreferrer"
       color="primary"
       variant="soft"
-      icon="i-heroicons-star-20-solid"
       :href="meta.githubUrl"
     >
+      <Icon
+        name="i-heroicons-star-20-solid"
+        class="size-4 shrink-0"
+      />
       {{ $t("pages.projects.metrics.star") }}
-    </UButton>
+    </TactButton>
   </AppRightSidebarCard>
 </template>

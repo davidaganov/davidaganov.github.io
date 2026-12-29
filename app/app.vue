@@ -3,15 +3,29 @@ import { useSiteI18nHead } from "@app/composables/useSiteI18nHead"
 import { absoluteUrl } from "@app/utils/seo"
 import { GITHUB_LINK, HABR_LINK, SOCIAL_LINKS } from "@base/constants"
 import AppSkipLink from "@base/components/app/AppSkipLink.vue"
-import UiCommandPalette from "@ui/components/UiCommandPalette.vue"
 import { ROUTE_PATH } from "@base/types"
+import { usePortfolioTheme } from "@app/composables/usePortfolioTheme"
+import { portfolioPalette } from "@app/config/tact-theme"
 
-const route = useRoute()
+const { isDark } = usePortfolioTheme()
+
+useHead({
+  htmlAttrs: {
+    class: () => (isDark.value ? "dark" : "light"),
+    style: [
+      `--portfolio-bg-dark:${portfolioPalette.backgroundDark}`,
+      `--portfolio-bg-light:${portfolioPalette.backgroundLight}`,
+      `--portfolio-surface:${portfolioPalette.surface}`,
+      `--portfolio-surface-secondary:${portfolioPalette.surfaceSecondary}`,
+      `--portfolio-primary-400:${portfolioPalette.primary400}`,
+      `--portfolio-primary-500:${portfolioPalette.primary500}`,
+      `--portfolio-primary-600:${portfolioPalette.primary600}`
+    ].join(";")
+  }
+})
 
 const { t } = useI18n()
 const { siteUrl, canonicalUrl, i18nHeadLinks, htmlLang } = useSiteI18nHead()
-
-const showCommandPalette = computed(() => !route.path.includes("/resume"))
 
 useSchemaOrg([
   defineWebSite({
@@ -57,11 +71,10 @@ useSeoMeta({
 </script>
 
 <template>
-  <UApp>
+  <div>
     <AppSkipLink />
     <NuxtLayout>
       <NuxtPage />
-      <UiCommandPalette v-if="showCommandPalette" />
     </NuxtLayout>
-  </UApp>
+  </div>
 </template>

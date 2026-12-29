@@ -9,6 +9,7 @@ const props = defineProps<{
 
 const localePath = useLocalePath()
 const route = useRoute()
+const { t } = useI18n()
 
 /**
  * Checks if the link is currently active based on the current route.
@@ -25,7 +26,7 @@ const label = computed(() => {
   if (props.item.translate === false) {
     return props.item.label || props.item.name || ""
   }
-  return props.item.label ? useI18n().t(props.item.label) : ""
+  return props.item.label ? t(props.item.label) : ""
 })
 </script>
 
@@ -36,7 +37,7 @@ const label = computed(() => {
     :to="props.item.to"
     :active="isActive"
   >
-    <UIcon
+    <Icon
       v-if="props.item.icon"
       class="size-4 shrink-0 opacity-70 transition-opacity group-hover:opacity-100"
       :name="props.item.icon"
@@ -56,7 +57,7 @@ const label = computed(() => {
     :href="props.item.href"
     :target="props.item.target"
   >
-    <UIcon
+    <Icon
       v-if="props.item.icon"
       class="size-4"
       :name="props.item.icon"

@@ -45,7 +45,7 @@ watch(
           :alt="props.item.title"
           @error="imageFailed = true"
         />
-        <UIcon
+        <Icon
           v-if="imageFailed"
           name="i-lucide-image-off"
           aria-hidden="true"
@@ -60,7 +60,7 @@ watch(
           >
             {{ props.item.title }}
           </h3>
-          <UIcon
+          <Icon
             name="i-lucide-arrow-right"
             aria-hidden="true"
             class="size-4 shrink-0 text-gray-400 transition-transform group-hover:translate-x-0.5 dark:text-gray-500"
@@ -80,7 +80,7 @@ watch(
             class="text-muted inline-flex items-center gap-1 text-xs"
             :datetime="props.item.publishedAt"
           >
-            <UIcon
+            <Icon
               name="i-lucide-calendar"
               aria-hidden="true"
               class="size-3.5"

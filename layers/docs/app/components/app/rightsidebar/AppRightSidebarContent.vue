@@ -122,7 +122,7 @@ const scrollToTop = () => {
           }"
           :key="item.label"
         >
-          <UIcon
+          <Icon
             class="size-5"
             :name="item.icon"
           />
@@ -134,7 +134,7 @@ const scrollToTop = () => {
           :title="t('layout.rss.footerLink')"
           :aria-label="t('layout.rss.footerLink')"
         >
-          <UIcon
+          <Icon
             class="size-5"
             name="i-lucide-rss"
           />
@@ -146,7 +146,7 @@ const scrollToTop = () => {
           class="ml-auto text-gray-400 transition-colors hover:text-gray-900 dark:hover:text-white"
           @click="scrollToTop"
         >
-          <UIcon
+          <Icon
             name="i-lucide-arrow-up"
             class="size-5"
           />

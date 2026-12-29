@@ -119,7 +119,12 @@ export const filterSearchIndexResults = (
   query: string
 ): DocsSearchResult[] => {
   const q = query.trim()
-  if (!q) return []
+  if (!q) {
+    return entries.map((entry) => ({
+      ...entry.result,
+      snippet: entry.description || undefined
+    }))
+  }
 
   const results: DocsSearchResult[] = []
 

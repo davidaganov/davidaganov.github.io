@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { TactButton, TactInput, TactSelect } from "tact-ui"
 import { useTimeCalculator } from "./useTimeCalculator"
 
 const HOURS_INPUT_ID = "time-calculator-hours-input"
@@ -87,29 +88,23 @@ const onMaxModeUpdate = (value: string | number) => {
             <label class="text-muted text-xs">
               {{ $t("features.calculators.time.maxMode.label") }}:
             </label>
-            <USelect
-              value-key="value"
+            <TactSelect
               size="sm"
               class="w-28"
               :model-value="maxMode"
-              :items="maxModeItems"
-              :ui="{
-                base: 'bg-black/5 border-black/10 text-gray-900 ring-0 dark:bg-white/5 dark:border-white/10 dark:text-white'
-              }"
+              :options="maxModeItems"
               @update:model-value="onMaxModeUpdate"
             />
           </div>
         </div>
 
         <div class="grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-2">
-          <UInput
+          <TactInput
             type="text"
             inputmode="numeric"
             class="w-full"
             :model-value="hoursInput"
-            :ui="{
-              base: 'bg-black/5 border-black/10 text-gray-900 ring-0 text-right dark:bg-white/5 dark:border-white/10 dark:text-white'
-            }"
+            :ui="{ input: 'text-right' }"
             :placeholder="$t('features.calculators.time.placeholders.hours')"
             :id="HOURS_INPUT_ID"
             @update:model-value="(value) => setSegment('hours', String(value ?? ''))"
@@ -117,28 +112,24 @@ const onMaxModeUpdate = (value: string | number) => {
             @keydown="onHoursKeyDown"
           />
           <span class="text-muted text-center">:</span>
-          <UInput
+          <TactInput
             type="text"
             inputmode="numeric"
             class="w-full"
             :model-value="minutesInput"
-            :ui="{
-              base: 'bg-black/5 border-black/10 text-gray-900 ring-0 text-right dark:bg-white/5 dark:border-white/10 dark:text-white'
-            }"
+            :ui="{ input: 'text-right' }"
             :placeholder="$t('features.calculators.time.placeholders.minutes')"
             @update:model-value="(value) => setSegment('minutes', String(value ?? ''))"
             @blur="normalizeSegmentOnBlur('minutes')"
             @keydown="onMinutesKeyDown"
           />
           <span class="text-muted text-center">:</span>
-          <UInput
+          <TactInput
             type="text"
             inputmode="numeric"
             class="w-full"
             :model-value="secondsInput"
-            :ui="{
-              base: 'bg-black/5 border-black/10 text-gray-900 ring-0 text-right dark:bg-white/5 dark:border-white/10 dark:text-white'
-            }"
+            :ui="{ input: 'text-right' }"
             :placeholder="$t('features.calculators.time.placeholders.seconds')"
             @update:model-value="(value) => setSegment('seconds', String(value ?? ''))"
             @blur="normalizeSegmentOnBlur('seconds')"
@@ -149,63 +140,81 @@ const onMaxModeUpdate = (value: string | number) => {
 
       <div class="flex flex-col gap-3">
         <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          <UButton
-            block
+          <TactButton
+            class="w-full"
             :color="activeOperation === 'add' ? 'primary' : 'neutral'"
-            :variant="activeOperation === 'add' ? 'soft' : 'subtle'"
-            icon="i-lucide-plus"
+            :variant="activeOperation === 'add' ? 'soft' : 'soft'"
             @click="applyOperation('add')"
           >
+            <Icon
+              name="i-lucide-plus"
+              class="size-4"
+            />
             {{ $t("features.calculators.time.actions.add") }}
-          </UButton>
-          <UButton
-            block
+          </TactButton>
+          <TactButton
+            class="w-full"
             :color="activeOperation === 'subtract' ? 'primary' : 'neutral'"
-            :variant="activeOperation === 'subtract' ? 'soft' : 'subtle'"
-            icon="i-lucide-minus"
+            :variant="activeOperation === 'subtract' ? 'soft' : 'soft'"
             @click="applyOperation('subtract')"
           >
+            <Icon
+              name="i-lucide-minus"
+              class="size-4"
+            />
             {{ $t("features.calculators.time.actions.subtract") }}
-          </UButton>
-          <UButton
-            block
+          </TactButton>
+          <TactButton
+            class="w-full"
             :color="activeOperation === 'multiply' ? 'primary' : 'neutral'"
-            :variant="activeOperation === 'multiply' ? 'soft' : 'subtle'"
-            icon="i-lucide-asterisk"
+            :variant="activeOperation === 'multiply' ? 'soft' : 'soft'"
             @click="applyOperation('multiply')"
           >
+            <Icon
+              name="i-lucide-asterisk"
+              class="size-4"
+            />
             {{ $t("features.calculators.time.actions.multiply") }}
-          </UButton>
-          <UButton
-            block
+          </TactButton>
+          <TactButton
+            class="w-full"
             :color="activeOperation === 'divide' ? 'primary' : 'neutral'"
-            :variant="activeOperation === 'divide' ? 'soft' : 'subtle'"
-            icon="i-lucide-slash"
+            :variant="activeOperation === 'divide' ? 'soft' : 'soft'"
             @click="applyOperation('divide')"
           >
+            <Icon
+              name="i-lucide-slash"
+              class="size-4"
+            />
             {{ $t("features.calculators.time.actions.divide") }}
-          </UButton>
+          </TactButton>
         </div>
 
         <div class="grid grid-cols-2 gap-2">
-          <UButton
-            block
+          <TactButton
+            class="w-full"
             color="neutral"
             variant="outline"
-            icon="i-lucide-x"
             @click="clearAll"
           >
+            <Icon
+              name="i-lucide-x"
+              class="size-4"
+            />
             {{ $t("global.actions.clearAll") }}
-          </UButton>
-          <UButton
-            block
+          </TactButton>
+          <TactButton
+            class="w-full"
             color="primary"
             variant="solid"
-            icon="i-lucide-equal"
             @click="calculateResult"
           >
+            <Icon
+              name="i-lucide-equal"
+              class="size-4"
+            />
             {{ $t("features.calculators.time.actions.equals") }}
-          </UButton>
+          </TactButton>
         </div>
       </div>
 

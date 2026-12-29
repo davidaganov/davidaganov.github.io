@@ -1,31 +1,18 @@
 <script setup lang="ts">
-import AppMenu from "@base/components/app/AppMenu.vue"
+import { TactProvider } from "tact-ui"
+import PortfolioHomeMenu from "@app/components/portfolio-home/PortfolioHomeMenu.vue"
+import { portfolioTactTheme } from "@app/config/tact-theme"
+import { usePortfolioTheme } from "@app/composables/usePortfolioTheme"
 
-const props = withDefaults(
-  defineProps<{
-    buttonClass?: string
-  }>(),
-  {
-    buttonClass: "size-8"
-  }
-)
-
-const isOpen = ref(false)
+const { isDark } = usePortfolioTheme()
 </script>
 
 <template>
-  <UButton
-    variant="ghost"
-    size="sm"
-    type="button"
-    icon="i-lucide-menu"
-    aria-controls="site-nav"
-    class="items-center justify-center"
-    :class="[props.buttonClass]"
-    :aria-expanded="isOpen"
-    :aria-label="$t('layout.a11y.openMenu')"
-    @click="isOpen = true"
-  />
-
-  <AppMenu v-model:open="isOpen" />
+  <TactProvider
+    v-bind="portfolioTactTheme"
+    :scheme="isDark ? 'dark' : 'light'"
+    link-component="RouterLink"
+  >
+    <PortfolioHomeMenu />
+  </TactProvider>
 </template>

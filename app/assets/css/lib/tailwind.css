@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "tact-ui/integration.css";
 
 @theme static {
   --font-sans:
@@ -7,11 +8,11 @@
   --color-muted: var(--ui-bg-muted);
   --color-border: var(--ui-border);
 
-  --color-background-deep: #050a14;
-  --color-background-surface: #0a192f;
-  --color-background-surface-2: #112240;
+  --color-background-deep: var(--portfolio-bg-dark);
+  --color-background-surface: var(--portfolio-surface);
+  --color-background-surface-2: var(--portfolio-surface-secondary);
 
-  --color-primary-500: #b87eef;
-  --color-primary-400: #e0b3ff;
-  --color-primary-600: #995cd6;
+  --color-primary-500: var(--portfolio-primary-500);
+  --color-primary-400: var(--portfolio-primary-400);
+  --color-primary-600: var(--portfolio-primary-600);
 }

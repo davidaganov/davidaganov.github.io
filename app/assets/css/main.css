@@ -3,7 +3,7 @@
 @import "@nuxt/ui";
 
 :root {
-  --ui-bg: #050a14;
+  --ui-bg: var(--portfolio-bg-dark);
   --ui-header-height: 56px;
 }
 
@@ -12,7 +12,15 @@
 }
 
 .light {
-  --ui-bg: #f8fafc;
+  --ui-bg: var(--portfolio-bg-light);
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.light {
+  color-scheme: light;
 }
 
 html {
@@ -56,9 +64,11 @@ button {
   scroll-margin-top: calc(var(--ui-header-height, 56px) + 8px);
 }
 
-*:focus-visible {
-  outline: 2px solid rgb(139 92 246 / 0.85);
-  outline-offset: 2px;
+@layer base {
+  :focus-visible {
+    outline: 2px solid rgb(139 92 246 / 0.85);
+    outline-offset: 2px;
+  }
 }
 
 /* Scrollbar styling */

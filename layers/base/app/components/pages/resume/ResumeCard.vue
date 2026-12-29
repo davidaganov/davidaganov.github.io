@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { TactCard } from "tact-ui"
 import type { ResumeExperienceView } from "@base/types"
 
 const props = defineProps<{
@@ -7,9 +8,10 @@ const props = defineProps<{
 </script>
 
 <template>
-  <UiSpotlightCard
-    variant="resume"
-    content-class="space-y-3"
+  <TactCard
+    variant="outlined"
+    :padding="false"
+    class="space-y-3 rounded-2xl border-black/10 bg-white px-5 py-4 dark:border-white/10 dark:bg-[#0a0d18]"
   >
     <div v-if="props.project.name || props.project.subtitle">
       <p
@@ -56,5 +58,5 @@ const props = defineProps<{
       </span>
       {{ props.project.stack }}
     </p>
-  </UiSpotlightCard>
+  </TactCard>
 </template>
