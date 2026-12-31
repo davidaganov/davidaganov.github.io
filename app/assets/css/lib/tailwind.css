@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tact-ui/integration.css";
+@import "tact-ui/code/style.css";
 
 @theme static {
   --font-sans:

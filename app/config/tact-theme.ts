@@ -37,14 +37,6 @@ export const portfolioTactTheme = {
   },
   components: {
     Breadcrumb: { variant: "plain", highlightCurrent: true },
-    CommandPaletteTrigger: {
-      size: "md",
-      variant: "outline",
-      ui: {
-        button:
-          "bg-black/5 dark:bg-white/10 border-black/10 dark:border-white/20 text-gray-700 dark:text-white/80 hover:bg-black/10 dark:hover:bg-white/15"
-      }
-    },
     Input: { ui: { input: "text-gray-900 dark:text-white" } },
     Select: {
       size: "md",
