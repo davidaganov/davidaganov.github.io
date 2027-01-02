@@ -63,7 +63,10 @@ export default defineNuxtConfig({
   },
 
   fonts: {
-    families: [{ name: "Inter", weights: [400, 500, 700], global: true }]
+    families: [
+      { name: "Inter", weights: [400, 500, 700], global: true },
+      { name: "Russo One", weights: [400], global: true }
+    ]
   },
 
   ogImage: {

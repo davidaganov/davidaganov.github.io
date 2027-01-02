@@ -10,6 +10,7 @@ interface LocalizedLink {
   localizedName: string | undefined
   localizedDescription: string | undefined
   isCta: boolean
+  onClick?: () => void
 }
 
 export type { LocalizedLink }
@@ -19,14 +20,21 @@ const props = defineProps<{
 }>()
 
 const variant = computed(() => (props.link.isCta ? "linkCta" : "link"))
+
+const handleClick = () => {
+  props.link.onClick?.()
+}
 </script>
 
 <template>
-  <a
-    :href="props.link.url"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="group block overflow-hidden rounded-xl border border-black/10 transition-transform duration-300 hover:-translate-y-[3px] dark:border-white/15"
+  <component
+    class="group block w-full cursor-pointer overflow-hidden rounded-xl border border-black/10 text-left transition-transform duration-300 hover:-translate-y-[3px] dark:border-white/15"
+    :is="props.link.onClick ? 'button' : 'a'"
+    :type="props.link.onClick ? 'button' : undefined"
+    :href="props.link.onClick ? undefined : props.link.url"
+    :target="props.link.onClick ? undefined : '_blank'"
+    :rel="props.link.onClick ? undefined : 'noopener noreferrer'"
+    @click="handleClick"
   >
     <TactCard
       :padding="false"
@@ -66,5 +74,5 @@ const variant = computed(() => (props.link.isCta ? "linkCta" : "link"))
         />
       </div>
     </TactCard>
-  </a>
+  </component>
 </template>

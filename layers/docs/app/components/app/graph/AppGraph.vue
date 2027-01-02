@@ -1,7 +1,10 @@
 <script setup lang="ts">
+import { usePocket } from "@app/composables/usePocket"
 import { useDocsForceGraph } from "@docs/composables/docs/useDocsForceGraph"
 import AppGraphSettings from "@docs/components/app/graph/AppGraphSettings.vue"
 import type { DocsGraphFile, DocsGraphNode } from "@docs/types"
+
+const SECRET_DECK_NODE_ID = "__deck__"
 
 const props = defineProps<{
   data: DocsGraphFile
@@ -9,6 +12,7 @@ const props = defineProps<{
 
 const localePath = useLocalePath()
 const router = useRouter()
+const { openDeck, isSupported } = usePocket()
 
 const containerRef = ref<HTMLDivElement | null>(null)
 const attraction = ref(70)
@@ -19,9 +23,23 @@ const labelFade = ref(100)
 const nodeSize = ref(50)
 const linkThickness = ref(50)
 
+const graphData = computed<DocsGraphFile>(() => {
+  if (!isSupported.value) return props.data
+  const secretNode = {
+    id: SECRET_DECK_NODE_ID,
+    title: "Deck",
+    fx: 340,
+    fy: -210
+  } as unknown as DocsGraphNode
+  return {
+    ...props.data,
+    nodes: [...props.data.nodes, secretNode]
+  }
+})
+
 useDocsForceGraph(
   containerRef,
-  toRef(() => props.data),
+  graphData,
   {
     attraction,
     repulsion,
@@ -32,6 +50,10 @@ useDocsForceGraph(
     linkThickness
   },
   (node: DocsGraphNode) => {
+    if (node.id === SECRET_DECK_NODE_ID) {
+      openDeck()
+      return
+    }
     void router.push(localePath(node.id))
   }
 )

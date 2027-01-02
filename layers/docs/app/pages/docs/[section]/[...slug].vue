@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { usePocket } from "@app/composables/usePocket"
 import { TactBreadcrumb } from "tact-ui"
 import { useDocsRoute } from "@docs/composables/docs/useDocsRoute"
 import { useDocsSeo } from "@docs/composables/docs/useDocsSeo"
@@ -39,6 +40,36 @@ const pageMeta = computed(() => {
 })
 
 useContentPageHighlightAck(pageMeta)
+
+const { openDeck, claimBonus, isSupported } = usePocket()
+const articleEndSentinel = ref<HTMLElement | null>(null)
+const showArticleInvite = ref(false)
+let articleObserver: IntersectionObserver | null = null
+
+onMounted(() => {
+  if (
+    !isSupported.value ||
+    !page.value ||
+    !articleEndSentinel.value ||
+    typeof IntersectionObserver === "undefined"
+  )
+    return
+  articleObserver = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return
+      articleObserver?.disconnect()
+      if (!isSupported.value) return
+      claimBonus("article_end")
+      if (Math.random() < 0.05) showArticleInvite.value = true
+    },
+    { threshold: 0.2 }
+  )
+  articleObserver.observe(articleEndSentinel.value)
+})
+
+onBeforeUnmount(() => {
+  articleObserver?.disconnect()
+})
 </script>
 
 <template>
@@ -76,6 +107,26 @@ useContentPageHighlightAck(pageMeta)
       <AppArticleTranslationWarning :page="page" />
       <div class="docs-markdown-scope">
         <ContentRenderer :value="page" />
+      </div>
+      <div
+        ref="articleEndSentinel"
+        class="h-px w-full"
+        aria-hidden="true"
+      />
+      <div
+        v-if="isSupported && showArticleInvite"
+        class="my-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-purple-500/25 bg-purple-500/5 px-4 py-3 text-sm"
+      >
+        <span class="text-gray-700 dark:text-gray-300">
+          {{ $t("pocket.articleInvite") }}
+        </span>
+        <button
+          type="button"
+          class="inline-flex items-center gap-1.5 rounded-lg bg-purple-500/15 px-3 py-1.5 text-xs font-semibold text-purple-700 transition-colors hover:bg-purple-500/25 dark:text-purple-200"
+          @click="openDeck"
+        >
+          {{ $t("pocket.play") }}
+        </button>
       </div>
       <AppRightSidebar
         :page="page"

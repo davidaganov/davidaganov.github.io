@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Icon } from "#components"
 import { TactCommandPalette } from "tact-ui"
+import { usePocket } from "@app/composables/usePocket"
 import { useCommandPalette } from "@base/composables/useCommandPalette"
 import { useDocsSearch } from "@docs/composables/docs/useDocsSearch"
 import { type DocsSearchResult, TYPE_PAGE } from "@docs/types"
@@ -11,6 +12,7 @@ const { flatResults, grouped, isLoading } = useDocsSearch(query)
 const router = useRouter()
 const localePath = useLocalePath()
 const { t } = useI18n()
+const { claimBonus } = usePocket()
 
 const categoryOrder = [
   TYPE_PAGE.SITE,
@@ -70,6 +72,7 @@ const labels = computed(() => ({
   itemPlural: ""
 }))
 const select = (item: { id: string }) => {
+  if (query.value.trim()) claimBonus("search")
   void router.push(localePath(item.id))
   close()
 }

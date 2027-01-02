@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PocketHost from "@app/components/card-table/PocketHost.client.vue"
 import { useSiteI18nHead } from "@app/composables/useSiteI18nHead"
 import { absoluteUrl } from "@app/utils/seo"
 import { GITHUB_LINK, HABR_LINK, SOCIAL_LINKS } from "@base/constants"
@@ -76,5 +77,6 @@ useSeoMeta({
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>
+    <PocketHost :key="$i18n.locale" />
   </div>
 </template>

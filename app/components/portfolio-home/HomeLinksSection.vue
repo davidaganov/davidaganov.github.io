@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { usePocket } from "@app/composables/usePocket"
 import { Icon } from "#components"
 import { TactTabStrip } from "tact-ui"
 import { useMediaQuery } from "@vueuse/core"
@@ -15,11 +16,12 @@ const REMOTE_LINKS_COUNT = 5
 
 const { t, locale } = useI18n()
 const { localizedPath: aboutEntryPath } = useDocsSectionEntry("about")
+const { openDeck, isSupported } = usePocket()
+const isMobile = useMediaQuery("(max-width: 767px)", { ssrWidth: 768 })
+const { links, error, pending } = useLinksGistClient()
 
 const mode = ref<VIEW_MODE>(VIEW_MODE.PROFESSIONAL)
-const isMobile = useMediaQuery("(max-width: 767px)", { ssrWidth: 768 })
-
-const { links, error, pending } = useLinksGistClient()
+const showDeckButton = ref(false)
 
 const viewModeItems = computed(() => [
   {
@@ -65,6 +67,16 @@ const docsCtaLink = computed((): LocalizedLink => ({
   customStyle: { color: "#b87eef" }
 }))
 
+const deckSecretLink = computed((): LocalizedLink => ({
+  url: "",
+  localizedName: t("pocket.title"),
+  localizedDescription: t("pocket.personalCard"),
+  icon: "i-lucide-spade",
+  isCta: true,
+  customStyle: { color: "#b87eef" },
+  onClick: openDeck
+}))
+
 const cardEnter = (idx: number) => ({
   opacity: 1,
   transition: {
@@ -72,6 +84,14 @@ const cardEnter = (idx: number) => ({
     duration: 300,
     ease: "easeOut"
   }
+})
+
+watch(mode, (next) => {
+  showDeckButton.value = isSupported.value && next === VIEW_MODE.PERSONAL && Math.random() < 0.3
+})
+
+watch(isSupported, (supported) => {
+  if (!supported) showDeckButton.value = false
 })
 </script>
 
@@ -141,6 +161,16 @@ const cardEnter = (idx: number) => ({
             :link="docsCtaLink"
             :initial="{ opacity: 0 }"
             :enter="cardEnter(REMOTE_LINKS_COUNT)"
+          />
+
+          <HomeLinkCard
+            v-if="showDeckButton"
+            v-motion
+            key="deck-secret"
+            class="lg:col-start-2"
+            :link="deckSecretLink"
+            :initial="{ opacity: 0 }"
+            :enter="cardEnter(REMOTE_LINKS_COUNT + 1)"
           />
         </div>
       </Transition>

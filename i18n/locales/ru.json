@@ -1,4 +1,22 @@
 {
+  "pocket": {
+    "title": "Deck",
+    "openDeck": "Открыть Deck",
+    "play": "Сыграть в Deck",
+    "articleInvite": "Дочитал до конца? Можно передохнуть за партией в Deck.",
+    "personalCard": "Секретный стол",
+    "close": "Свернуть",
+    "retry": "Загрузить ещё раз",
+    "bonusFoundTitle": "Найдена карта для Deck",
+    "allFoundTitle": "Все секреты Deck собраны!",
+    "allFoundNote": "Полный набор стартовых бонусов ждёт за столом.",
+    "kind": {
+      "card": "Карта",
+      "planet": "Планета",
+      "tarot": "Таро",
+      "joker": "Джокер"
+    }
+  },
   "docs": {
     "seo": {
       "defaultTitle": "Документация и заметки",

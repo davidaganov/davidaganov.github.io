@@ -1,4 +1,22 @@
 {
+  "pocket": {
+    "title": "Deck",
+    "openDeck": "Open Deck",
+    "play": "Play Deck",
+    "articleInvite": "Made it to the end? Take a short break with a round of Deck.",
+    "personalCard": "Hidden table",
+    "close": "Minimise",
+    "retry": "Retry",
+    "bonusFoundTitle": "Card found for Deck",
+    "allFoundTitle": "All Deck secrets found!",
+    "allFoundNote": "Your full set of starting bonuses is waiting at the table.",
+    "kind": {
+      "card": "Card",
+      "planet": "Planet",
+      "tarot": "Tarot",
+      "joker": "Joker"
+    }
+  },
   "docs": {
     "seo": {
       "defaultTitle": "Documentation and notes",
