@@ -34,6 +34,7 @@ export interface StarChallengePayload {
   repo: string
   createdAt: number
   baseline: string[]
+  baselineStars?: number
 }
 
 let cachedRepos: { items: EligibleRepo[]; expiresAt: number } | null = null
@@ -56,17 +57,24 @@ export const hashLogin = (login: string, secret: string): string =>
 export const fetchEligibleRepos = async (token: string): Promise<EligibleRepo[]> => {
   if (cachedRepos && Date.now() < cachedRepos.expiresAt) return cachedRepos.items
 
-  const headers = getGithubHeaders(token)
+  const fetchBatch = async (page: number, authToken: string) =>
+    $fetch<GithubRepoItem[]>(`https://api.github.com/users/${GITHUB_OWNER}/repos`, {
+      headers: getGithubHeaders(authToken),
+      query: { type: "owner", per_page: 100, page, sort: "updated" }
+    })
+
   const collected: EligibleRepo[] = []
+  let activeToken = token
 
   for (let page = 1; page <= 3; page++) {
-    const batch = await $fetch<GithubRepoItem[]>(
-      `https://api.github.com/users/${GITHUB_OWNER}/repos`,
-      {
-        headers,
-        query: { type: "owner", per_page: 100, page, sort: "updated" }
-      }
-    )
+    let batch: GithubRepoItem[]
+    try {
+      batch = await fetchBatch(page, activeToken)
+    } catch {
+      if (!activeToken) throw new Error("Failed to fetch repositories")
+      activeToken = ""
+      batch = await fetchBatch(page, "")
+    }
     if (!Array.isArray(batch) || batch.length === 0) break
     for (const r of batch) {
       if (r.private || r.archived || r.fork || r.disabled) continue
@@ -86,11 +94,19 @@ export const fetchEligibleRepos = async (token: string): Promise<EligibleRepo[]>
 }
 
 export const fetchRepoStarCount = async (repo: string, token: string): Promise<number> => {
-  const data = await $fetch<{ stargazers_count?: number }>(`https://api.github.com/repos/${repo}`, {
-    headers: getGithubHeaders(token),
-    query: { _: Date.now() }
-  })
-  return data.stargazers_count ?? 0
+  const read = (authToken: string) =>
+    $fetch<{ stargazers_count?: number }>(`https://api.github.com/repos/${repo}`, {
+      headers: getGithubHeaders(authToken),
+      query: { _: Date.now() }
+    })
+  try {
+    const data = await read(token)
+    return data.stargazers_count ?? 0
+  } catch {
+    if (!token) throw new Error("Failed to fetch repo star count")
+    const data = await read("")
+    return data.stargazers_count ?? 0
+  }
 }
 
 export const fetchBaselineHashes = async (
@@ -163,8 +179,15 @@ export const verifyNewStar = async (
   payload: StarChallengePayload,
   token: string,
   secret: string
-): Promise<{ ok: true; repo: string } | { ok: false; reason: "not_found" | "restarred" }> => {
-  const starsCount = await fetchRepoStarCount(payload.repo, token)
+): Promise<
+  { ok: true; repo: string } | { ok: false; reason: "not_found" | "restarred" | "error" }
+> => {
+  let starsCount: number
+  try {
+    starsCount = await fetchRepoStarCount(payload.repo, token)
+  } catch {
+    return { ok: false, reason: "error" }
+  }
   if (starsCount <= 0) return { ok: false, reason: "not_found" }
 
   const lastPage = Math.max(1, Math.ceil(starsCount / 100))
@@ -174,16 +197,23 @@ export const verifyNewStar = async (
   const cutoff = payload.createdAt - 5000
 
   let sawRecent = false
+  let stargazersReadable = false
 
   for (const page of pagesToCheck) {
-    const entries = await $fetch<GithubStargazerEntry[]>(
-      `https://api.github.com/repos/${payload.repo}/stargazers`,
-      {
-        headers,
-        query: { per_page: 100, page, _: Date.now() }
-      }
-    )
+    let entries: GithubStargazerEntry[]
+    try {
+      entries = await $fetch<GithubStargazerEntry[]>(
+        `https://api.github.com/repos/${payload.repo}/stargazers`,
+        {
+          headers,
+          query: { per_page: 100, page, _: Date.now() }
+        }
+      )
+    } catch {
+      break
+    }
     if (!Array.isArray(entries)) continue
+    stargazersReadable = true
 
     for (const entry of entries) {
       const login = entry.user?.login
@@ -196,6 +226,13 @@ export const verifyNewStar = async (
       }
     }
     if (entries.length >= 10) break
+  }
+
+  if (!stargazersReadable) {
+    const prevStars =
+      typeof payload.baselineStars === "number" ? payload.baselineStars : payload.baseline.length
+    if (starsCount > prevStars) return { ok: true, repo: payload.repo }
+    return { ok: false, reason: "not_found" }
   }
 
   return { ok: false, reason: sawRecent ? "restarred" : "not_found" }

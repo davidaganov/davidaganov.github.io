@@ -13,5 +13,9 @@ export default defineEventHandler(async (event) => {
   const parsed = parseChallengeToken(rawToken, secret)
   if (!parsed.ok) return { ok: false, reason: parsed.reason }
 
-  return verifyNewStar(parsed.payload, githubToken, secret)
+  try {
+    return await verifyNewStar(parsed.payload, githubToken, secret)
+  } catch {
+    return { ok: false, reason: "error" }
+  }
 })

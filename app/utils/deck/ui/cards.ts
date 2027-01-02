@@ -189,7 +189,7 @@ export const renderProduct = (
         ].join("")
       : ""
 
-  return `<article class="product ${type} ${mode} ${def?.rarity ? `rarity-${def.rarity}` : ""} ${owned && joker && B.Jokers.isDisabled(item) ? "inactive" : ""}" data-edition="${hidden ? "" : item.edition || ""}" ${owned && joker ? `data-joker="${uid}" data-owned="true"` : ""} style="--i:${index}">
+  return `<article class="product ${type} ${mode} ${def?.rarity ? `rarity-${def.rarity}` : ""} ${owned && joker && B.Jokers.isDisabled(item) ? "inactive" : ""}" data-uid="${uid}" data-edition="${hidden ? "" : item.edition || ""}" ${owned && joker ? `data-joker="${uid}" data-owned="true"` : ""} style="--i:${index}">
     <div class="cover" tabindex="0" role="button" aria-label="${title}" aria-describedby="tip-${uid}">
       ${mode === "shop" ? `<span class="price">$${cost}</span>` : ""}
       ${stickers ? `<div class="j-stickers">${stickers}</div>` : ""}

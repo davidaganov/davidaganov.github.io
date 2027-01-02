@@ -4,6 +4,7 @@ import type { DeckMountEvents, DeckRunLike, DeckRuntime } from "../types"
 import { handleUiAction } from "./actions"
 import { type BoardState, renderBoardMarkup, renderModal } from "./modals"
 import { createUiPopovers } from "./popovers"
+import { syncPlayingStageInPlace, syncTopBarInPlace } from "./reconcile"
 import {
   renderPackOverlay,
   renderSidebar,
@@ -78,21 +79,68 @@ export default function ui(
       if (boxStage) stage3d?.mountBox(boxStage)
     } else {
       stage3d?.unmountBox()
-      app.innerHTML = `
-        <div class="run-layout">
-          ${renderSidebar(B, game)}
-          <main class="main-area">
-            ${renderTopBar(B, game)}
-            <section class="stage">${renderStage(B, game, screenState())}</section>
-          </main>
-        </div>
-      `
+      const existingLayout =
+        typeof app.querySelector === "function" ? app.querySelector(".run-layout") : null
+      if (existingLayout) {
+        const sidebarEl = existingLayout.querySelector(".sidebar")
+        if (sidebarEl) sidebarEl.outerHTML = renderSidebar(B, game)
+        const topBarEl = existingLayout.querySelector(".top-bar")
+        if (topBarEl) syncTopBarInPlace(B, game, topBarEl)
+        const stageEl = existingLayout.querySelector(".stage")
+        if (stageEl) {
+          if (game.state !== "PLAYING" || !syncPlayingStageInPlace(B, game, stageEl)) {
+            stageEl.innerHTML = renderStage(B, game, screenState())
+          }
+        }
+      } else {
+        app.innerHTML = `
+          <div class="run-layout">
+            ${renderSidebar(B, game)}
+            <main class="main-area">
+              ${renderTopBar(B, game)}
+              <section class="stage">${renderStage(B, game, screenState())}</section>
+            </main>
+          </div>
+        `
+      }
     }
     renderModalsOnly()
   }
 
   const syncCardSelection = () => {
     const selCount = game.selectedIds.length
+    const selectedCards = game.getSelectedCards()
+
+    if (game.state === "PACK") {
+      const modalRoot = surface.getElementById("modal-root")
+      if (!modalRoot || typeof modalRoot.querySelectorAll !== "function") {
+        renderModalsOnly()
+        return
+      }
+      for (const card of modalRoot.querySelectorAll<HTMLElement>(
+        '.pack-hand .p-card[data-act="toggle-card"]'
+      )) {
+        const sel = (game.selectedIds as number[]).includes(Number(card.dataset.uid))
+        card.classList.toggle("selected", sel)
+        card.setAttribute("aria-pressed", String(sel))
+      }
+      const packLabel = modalRoot.querySelector(".pack-hand .score-label")
+      if (packLabel) packLabel.textContent = `${L.targets} (${L.selected}: ${selCount})`
+      const items = (game.activePack?.items as DeckRunLike[] | undefined) || []
+      for (const btn of modalRoot.querySelectorAll<HTMLButtonElement>('[data-act="pick-pack"]')) {
+        const item = items.find((it) => it.uid === Number(btn.dataset.uid))
+        if (!item) continue
+        const isCons = ["Planet", "Tarot", "Spectral"].includes(item.type)
+        const hasJokerRoom =
+          game.jokers.length < game.getJokerSlots() + (item.edition === "negative" ? 1 : 0)
+        btn.disabled =
+          (item.type === "Joker" && !hasJokerRoom) ||
+          (isCons && !B.Consumables.canUseConsumable(item, game, selectedCards).ok)
+      }
+      game.save()
+      return
+    }
+
     const app = surface.getElementById("app")
     if (!app) return
     for (const card of app.querySelectorAll<HTMLElement>(
@@ -118,7 +166,6 @@ export default function ui(
         : L.choose
     if (chipsEl) chipsEl.textContent = String(preview ? preview.chips : 0)
     if (multEl) multEl.textContent = String(preview ? preview.mult : 0)
-    const selectedCards = game.getSelectedCards()
     for (const btn of app.querySelectorAll<HTMLButtonElement>('[data-act="use-cons"]')) {
       const item = (game.consumables as DeckRunLike[]).find(
         (c) => c.uid === Number(btn.dataset.uid)

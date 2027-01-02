@@ -139,8 +139,7 @@ export const handleUiAction = (ctx: UiActionContext, el: HTMLElement): void => {
     case "toggle-card":
       game.toggleSelectCard(uid)
       B.sound?.play("cardSelect")
-      if (game.state === "PLAYING") ctx.syncCardSelection()
-      else ctx.renderModalsOnly()
+      ctx.syncCardSelection()
       return
     case "sort-hand":
       game.sortHand(el.dataset.mode)

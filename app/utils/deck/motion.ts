@@ -164,7 +164,6 @@ export default function motion(B: DeckRuntime, surface: ShadowRoot, signal: Abor
       last: performance.now()
     }
     el.style.transformOrigin = `${e.clientX - box.x}px ${e.clientY - box.y}px`
-    el.setPointerCapture(e.pointerId)
   })
 
   surface.addEventListener("pointermove", (raw) => {
@@ -190,7 +189,14 @@ export default function motion(B: DeckRuntime, surface: ShadowRoot, signal: Abor
     h.dx = e.clientX - h.left
     h.dy = e.clientY - h.top
     if (!h.drag && Math.hypot(h.dx, h.dy) < 8) return
-    h.drag = true
+    if (!h.drag) {
+      h.drag = true
+      try {
+        h.el.setPointerCapture(e.pointerId)
+      } catch {
+        // Ignore if pointer is no longer active
+      }
+    }
     const reorder =
       Boolean(h.el.dataset.joker) ||
       (h.el.dataset.act === "toggle-card" && Math.abs(h.dx) > Math.abs(h.dy))

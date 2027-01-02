@@ -33,7 +33,10 @@ export default defineEventHandler(async (event) => {
     () => picked.stars
   )
   const baseline = await fetchBaselineHashes(picked.fullName, currentStars, githubToken, secret)
-  const token = signChallenge({ repo: picked.fullName, createdAt: Date.now(), baseline }, secret)
+  const token = signChallenge(
+    { repo: picked.fullName, createdAt: Date.now(), baseline, baselineStars: currentStars },
+    secret
+  )
 
   return {
     token,
